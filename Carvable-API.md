@@ -10,6 +10,18 @@ public class ChiselerInit {
     }
 
 }
-```
+´´´
+
+You can alternatively use tags instead of a single item and for that you would have to do like this as an example
+```java
+public class ChiselerInit {
+
+    public static void init() {
+        List<Block> chiseledBlocks = Lists.newArrayList(Blocks.STONE, Blocks.COBBLESTONE, Blocks.STONE_BRICKS);
+        BlockChiseler.create(new Identifier("modid", "chiseled_blocks"), AbnormaTags.SHEARS, chiseledBlocks);
+    }
+
+}
+´´´
 
 Now you just need to call this in either your main class or add it to the entrypoints
