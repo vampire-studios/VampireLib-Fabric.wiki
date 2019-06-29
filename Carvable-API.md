@@ -10,7 +10,7 @@ public class ChiselerInit {
     }
 
 }
-´´´
+```
 
 You can alternatively use tags instead of a single item and for that you would have to do like this as an example
 ```java
@@ -22,6 +22,6 @@ public class ChiselerInit {
     }
 
 }
-´´´
+```
 
 Now you just need to call this in either your main class or add it to the entrypoints
