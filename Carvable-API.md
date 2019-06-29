@@ -2,12 +2,14 @@
 
 **Example**
 ```java
-class ChiselerInit {
+public class ChiselerInit {
 
-    static void init() {
+    public static void init() {
         List<Block> chiseledBlocks = Lists.newArrayList(Blocks.STONE, Blocks.COBBLESTONE, Blocks.STONE_BRICKS);
         BlockChiseler.create(new Identifier("modid", "chiseled_blocks"), Items.SHEARS, chiseledBlocks);
     }
 
 }
 ```
+
+Now you just need to call this in either your main class or add it to the entrypoints
