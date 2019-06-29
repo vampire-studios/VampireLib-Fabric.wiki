@@ -2,17 +2,19 @@
 
 **Example**
 ```java
-class PumpkinInit {
-
+class ChiselerInit {
+    
     static void init() {
-        List<Block> carvedPumpkins = new ArrayList<>(CarvedFaceTypes.values().length + 1);
-        carvedPumpkins.add(Blocks.CARVED_PUMPKIN);
-        for(CarvedFaceTypes carvedFaceType : CarvedFaceTypes.values()) {
-            final String name = carvedFaceType.asString();
-            Block pumpkin = RegistryUtils.register(new NeutroniaCarvedPumpkinBlock(false), new Identifier(MOD_ID, "carved_" + name + "_pumpkin"));
-            carvedPumpkins.add(pumpkin);
-        }
-        BlockChiseler.create(new Identifier(Neutronia.MOD_ID, "carved_pumpkins"), NeutroniaTags.SHEARS, carvedPumpkins);
+        List<Block> chiseledBlocks = new ArrayList<>();
+        chiseledBlocks.add(Blocks.STONE);
+        chiseledBlocks.add(Blocks.COBBLESTONE);
+        chiseledBlocks.add(Blocks.STONE_BRICKS);
+        BlockChiseler.create(new Identifier("modid", "chiseled_blocks"), Tags.SHEARS, chiseledBlocks);
+    }
+
+
+    static class Tags {
+        static final Tag<Item> SHEARS = new ItemTags.CachingTag(new Identifier("modid", "name_of_the_tag_file"));
     }
 
 }
@@ -22,4 +24,14 @@ After you have created a class where you register the chiseled blocks and do Blo
 ```java
 BlockChiseler.setup();
 ``` 
-in the class you have as your main class
+in the class you have as your main class.
+
+Lastly you need to make a json in ``src/main/resources/data/"modid"/tags/items`` with the name you had when registering the blocks which should look kind of like this as an example
+```json
+{
+	"replace": false,
+	"values": [
+		"minecraft:shears"
+	]
+}
+```
