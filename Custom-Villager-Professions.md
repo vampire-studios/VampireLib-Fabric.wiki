@@ -68,7 +68,7 @@ public class ModVillagers {
 }
 ```
 
-Now we need to add a json for the POI which would go in `data/"modid"/tags/blocks` and for us it would be called `baker_poi.json`. It would look like
+Now we need to add a JSON for the POI which would go in `data/"modid"/tags/blocks` and for us it would be called `baker_poi.json`. It would look like
 ```json
 {
   "replace": false,
@@ -78,7 +78,7 @@ Now we need to add a json for the POI which would go in `data/"modid"/tags/block
 }
 ```
 
-Now that we have both the class and the POI we can actually add the profession, since our bakes shoulden't be able to gether any items or have any secondary job sites we'll just return empty ImmutableSet's for them
+Now that we have both the class and the POI we can actually add the profession since our bakes shouldn't be able to gather any items or have any secondary job sites we'll just return empty ImmutableSet's for them
 ```java
 public class ModVillagers {
 
@@ -89,7 +89,7 @@ public class ModVillagers {
     public static void init() {
         BAKER_POI = PointOfInterestRegistry.register("test_mod", new PointOfInterestTypeCustom("baker_poi", PointOfInterestTypeCustom.getAllStatesOf(Blocks.CRAFTING_TABLE), 1, null, 1));
         
-        BAKER = VillagerProfessionRegistry.register("baker", BAKER_POI, ImmutableSet.of(), ImmutableSet.of());
+        BAKER = VillagerProfessionRegistry.register(new Identifier("test_mod", "baker"), BAKER_POI, ImmutableSet.of(), ImmutableSet.of());
     }
 
 }
