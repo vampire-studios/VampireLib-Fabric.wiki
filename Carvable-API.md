@@ -18,7 +18,7 @@ public class ChiselerInit {
 
     public static void init() {
         List<Block> chiseledBlocks = Lists.newArrayList(Blocks.STONE, Blocks.COBBLESTONE, Blocks.STONE_BRICKS);
-        BlockChiseler.create(new Identifier("modid", "chiseled_blocks"), AbnormaTags.SHEARS, chiseledBlocks);
+        BlockChiseler.create(new Identifier("modid", "chiseled_blocks"), VTags.SHEARS, chiseledBlocks);
     }
 
 }
