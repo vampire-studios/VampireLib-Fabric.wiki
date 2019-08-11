@@ -1,4 +1,4 @@
-This libmod allows you to add new custom villager professions and also custom villager biome types.
+This lib mod allows you to add new custom villager professions and also custom villager biome types.
 
 To add a new villager profession you first needs to make a "Point Of Interest" also called POI. To make a custom POI you can do like this as an example:
 ```java
@@ -9,3 +9,7 @@ Then when you have created the new POI you can then make the main profession whi
 ```java
 public static final VillagerProfession TEST_PROFESSION = VillagerProfessionRegistry.register(new Identifier("modid", "test"), TEST_POI , ImmutableSet.of(), ImmutableSet.of());
 ```
+
+The different parameters for PointOfInterestRegistry is first a modid which would be used when registering it and then it would be a new instance of PointOfInterestTypeCustom which is a custom class we had to add because the vanilla one is private.
+
+And the different parameters for VillagerProfessionRegistry is first an Identifier which would tell the modid the profession would be saved under and also the name for the profession, then it would take a PointOfInterestType which is where you can use the custom POI you made, then after that it takes an ImmutableSet of items that it can gather which in vanilla is mostly used for farmers, and lastly it takes an ImmutableSet of blocks which can be it's secondary job sites.
