@@ -4,12 +4,12 @@ To add a new villager profession you first needs to make a "Point Of Interest" a
 
 To make a custom POI you can do like this as an example:
 ```java
-public static final PointOfInterestType TEST_POI = PointOfInterestRegistry.register("modid", new PointOfInterestTypeCustom("test_poi", PointOfInterestTypeCustom.getAllStatesOf(Blocks.BONE_BLOCK), 1, null, 1));
+public static PointOfInterestType TEST_POI = PointOfInterestRegistry.register("modid", new PointOfInterestTypeCustom("test_poi", PointOfInterestTypeCustom.getAllStatesOf(Blocks.BONE_BLOCK), 1, null, 1));
 ```
 
 Then when you have created the new POI you can then make the main profession which could be like this as an example
 ```java
-public static final VillagerProfession TEST_PROFESSION = VillagerProfessionRegistry.register(new Identifier("modid", "test"), TEST_POI , ImmutableSet.of(), ImmutableSet.of());
+public static VillagerProfession TEST_PROFESSION = VillagerProfessionRegistry.register(new Identifier("modid", "test"), TEST_POI , ImmutableSet.of(), ImmutableSet.of());
 ```
 
 The different parameters for PointOfInterestRegistry is first a modid which would be used when registering it and then it would be a new instance of PointOfInterestTypeCustom which is a custom class we had to add because the vanilla one is private.
@@ -59,7 +59,7 @@ Now to add the custom POI for it, I have a null in the end since we don't have a
 ```java
 public class ModVillagers {
 
-    public static final PointOfInterestType BAKER_POI;
+    public static PointOfInterestType BAKER_POI;
 
     public static void init() {
         BAKER_POI = PointOfInterestRegistry.register("test_mod", new PointOfInterestTypeCustom("baker_poi", PointOfInterestTypeCustom.getAllStatesOf(Blocks.CRAFTING_TABLE), 1, null, 1));
@@ -82,9 +82,9 @@ Now that we have both the class and the POI we can actually add the profession, 
 ```java
 public class ModVillagers {
 
-    public static final PointOfInterestType BAKER_POI;
+    public static PointOfInterestType BAKER_POI;
     
-    public static final VillagerProfession BAKER;
+    public static VillagerProfession BAKER;
 
     public static void init() {
         BAKER_POI = PointOfInterestRegistry.register("test_mod", new PointOfInterestTypeCustom("baker_poi", PointOfInterestTypeCustom.getAllStatesOf(Blocks.CRAFTING_TABLE), 1, null, 1));
